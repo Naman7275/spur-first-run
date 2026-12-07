@@ -1,0 +1,70 @@
+@import "@fontsource-variable/geist";
+@import "tailwindcss";
+
+/* Tokens sampled from Spur's live app (use.spurnow.com, Dec 2026) */
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: oklch(0.16 0.012 264);
+  --color-ink-2: oklch(0.5 0.012 264);
+  --color-ink-3: oklch(0.16 0.012 264 / 0.55);
+  --color-line: oklch(0.888 0.006 264);
+  --color-canvas: oklch(0.955 0.004 264);
+  --color-topbar: oklch(0.968 0.005 264);
+  --color-card: oklch(1 0 0);
+
+  --color-brand: oklch(0.488 0.243 264.376);
+  --color-brand-hover: oklch(0.424 0.199 265.638);
+  --color-brand-nav: oklch(0.546 0.245 262.881);
+  --color-brand-tint: oklch(0.488 0.243 264.376 / 0.06);
+  --color-brand-soft: oklch(0.488 0.243 264.376 / 0.1);
+  --color-brand-ring: oklch(0.488 0.243 264.376 / 0.25);
+
+  --color-ok: oklch(0.527 0.154 150.069);
+  --color-ok-soft: oklch(0.962 0.044 156.743);
+  --color-warn: oklch(0.555 0.163 48.998);
+  --color-warn-soft: oklch(0.987 0.022 95.277);
+
+  --color-wa: #1e9e57;
+  --color-wa-bg: #efeae2;
+  --color-wa-out: #d9fdd3;
+  --color-wa-head: #075e54;
+
+  --radius-ctl: 5.76px;
+  --radius-card: 10.08px;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility card {
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 1px oklch(0.16 0.012 264 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@utility rise {
+  animation: rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes typing {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+@utility typing-dot {
+  animation: typing 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
